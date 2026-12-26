@@ -1,0 +1,83 @@
+plugins {
+	id 'net.fabricmc.fabric-loom'
+}
+
+version = "${mod_version}+${minecraft_version}"
+group = 'no.hacks'
+
+repositories { mavenCentral() }
+
+loom {
+	splitEnvironmentSourceSets()
+	mods {
+		spillersporing {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	testImplementation platform('org.junit:junit-bom:5.13.4')
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+	def props = [version: project.version, minecraft: minecraft_version, loader: loader_version]
+	inputs.properties props
+	filesMatching('fabric.mod.json') { expand props }
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+test {
+	useJUnitPlatform()
+	testLogging { events 'failed'; exceptionFormat = 'full'; showStandardStreams = true }
+}
+
+// Starter ekte Minecraft og prøver modden: gradlew runClientGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'spillersporing-gametest'
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
+
+// En egen verden med kunstige medspillere, til å se på og prøve selv: gradlew runDemo
+sourceSets {
+	demo {
+		compileClasspath += sourceSets.client.compileClasspath + sourceSets.main.output + sourceSets.client.output
+		runtimeClasspath += sourceSets.client.runtimeClasspath + sourceSets.main.output + sourceSets.client.output
+	}
+}
+loom {
+	mods { 'spillersporing-demo' { sourceSet sourceSets.demo } }
+	runs {
+		demo {
+			client()
+			source sourceSets.demo
+			runDir 'build/run/demo'
+			programArgs '--username', 'Deg', '--width', '1280', '--height', '720'
+		}
+	}
+}
+def demoValg = tasks.register('demoValg') {
+	def fil = file('build/run/demo/options.txt')
+	doLast {
+		if (!fil.exists()) {
+			fil.parentFile.mkdirs()
+			fil.setText('version:5141\nlang:en_us\npauseOnLostFocus:false\ntutorialStep:none\nonboardAccessibility:false\nsoundCategory_master:0.3\nrenderDistance:16\n', 'UTF-8')
+		}
+	}
+}
+tasks.named('runDemo') { dependsOn demoValg }

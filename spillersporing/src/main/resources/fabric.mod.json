@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "spillersporing",
+  "version": "${version}",
+  "name": "Spillersporing",
+  "description": "Shows other players through walls, estimates where distant players are, and finds blocks and items.",
+  "environment": "client",
+  "entrypoints": { "client": ["no.hacks.sporing.client.SporingClient"] },
+  "mixins": [{ "config": "spillersporing.client.mixins.json", "environment": "client" }],
+  "depends": { "fabricloader": ">=${loader}", "minecraft": "${minecraft}", "java": ">=25", "fabric-api": "*" }
+}

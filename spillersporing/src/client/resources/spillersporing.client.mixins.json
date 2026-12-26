@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "no.hacks.sporing.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["AzimutTilgang", "BlokkTilgang", "ChunkTilgang", "ClientWaypointManagerMixin", "EntityRendererMixin", "LevelChunkMixin", "LevelExtractorMixin", "MinecraftMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

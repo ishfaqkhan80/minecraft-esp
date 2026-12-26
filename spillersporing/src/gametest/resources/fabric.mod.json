@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "spillersporing-gametest",
+  "version": "1",
+  "name": "Spillersporing: test i spillet",
+  "environment": "client",
+  "entrypoints": { "fabric-client-gametest": ["no.hacks.sporing.gametest.SporingGameTest"] }
+}

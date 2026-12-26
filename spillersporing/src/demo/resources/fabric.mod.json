@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "spillersporing-demo",
+  "version": "1",
+  "name": "Spillersporing: demo",
+  "environment": "client",
+  "entrypoints": { "client": ["no.hacks.sporing.demo.Demo"] }
+}
